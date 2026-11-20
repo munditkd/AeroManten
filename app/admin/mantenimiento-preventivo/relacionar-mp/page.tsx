@@ -36,10 +36,10 @@ export default async function RelacionarActivosMPPage() {
       </Link>
 
       <h1 className="mt-2 text-2xl font-semibold text-gris-900">
-        Relacionar Activos/Aeronaves con MP
+        Relacionar Componentes/Aeronaves con MP
       </h1>
       <p className="mt-1 text-sm text-gris-500">
-        Vinculá cada activo o aeronave con los mantenimientos preventivos que le
+        Vinculá cada componente o aeronave con los mantenimientos preventivos que le
         aplican (por ejemplo una Recorrida General a toda la aeronave).
       </p>
 
@@ -116,7 +116,7 @@ export default async function RelacionarActivosMPPage() {
                 {relaciones.length === 0 && (
                   <tr>
                     <td colSpan={5} className="px-4 py-6 text-center text-gris-500">
-                      Todavía no hay activos ni aeronaves relacionados con MP.
+                      Todavía no hay componentes ni aeronaves relacionados con MP.
                     </td>
                   </tr>
                 )}
@@ -134,7 +134,7 @@ export default async function RelacionarActivosMPPage() {
               <p className="mt-4 text-sm text-gris-500">
                 Necesitás tener al menos un{" "}
                 <Link href="/admin/activos" className="text-celeste-700 hover:underline">
-                  activo
+                  componente
                 </Link>{" "}
                 o{" "}
                 <Link href="/admin/aeronaves" className="text-celeste-700 hover:underline">
@@ -153,7 +153,7 @@ export default async function RelacionarActivosMPPage() {
               <form action={createRelaciones} className="mt-4 space-y-3">
                 <div>
                   <label className="block text-xs font-medium text-gris-700">
-                    Aeronave o activo *
+                    Aeronave o componente *
                   </label>
                   <select
                     name="destino"
@@ -174,7 +174,7 @@ export default async function RelacionarActivosMPPage() {
                       </optgroup>
                     )}
                     {activos.length > 0 && (
-                      <optgroup label="Activos (componentes)">
+                      <optgroup label="Componentes">
                         {activos.map((activo) => (
                           <option key={activo.id} value={`activo:${activo.id}`}>
                             {activo.clase.nombre} — {activo.numeroSerie ?? "S/N"} (

@@ -116,7 +116,7 @@ export async function SiteHeader() {
             </li>
             <li>
               <Link href="/admin/activos" className="hover:text-celeste-700">
-                Activos
+                Componentes
               </Link>
             </li>
             <li>

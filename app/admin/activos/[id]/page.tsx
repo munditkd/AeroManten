@@ -85,7 +85,7 @@ export default async function ActivoDetailPage({
           href="/admin/activos"
           className="text-sm text-gris-500 hover:text-celeste-700"
         >
-          ← Activos
+          ← Componentes
         </Link>
       )}
 
@@ -297,7 +297,7 @@ export default async function ActivoDetailPage({
               ))}
               {mpConVencimiento.length === 0 && (
                 <li className="py-3 text-sm text-gris-500">
-                  Este activo todavía no tiene MP relacionados.
+                  Este componente todavía no tiene MP relacionados.
                 </li>
               )}
             </ul>

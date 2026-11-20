@@ -73,7 +73,7 @@ export async function deleteEstado(id: string) {
   ]);
   verificarSinReferencias([
     { nombre: "Órdenes de Trabajo", cantidad: ordenesTrabajo },
-    { nombre: "Activos", cantidad: activos },
+    { nombre: "Componentes", cantidad: activos },
     { nombre: "Aeronaves", cantidad: aeronaves },
   ]);
 

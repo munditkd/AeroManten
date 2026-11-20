@@ -141,9 +141,9 @@ export async function createItem(
 
     if (requerimiento.tipo === "PRODUCTO") {
       const piezaId = str(formData, "piezaId");
-      if (!piezaId) throw new Error("Elegí una pieza");
+      if (!piezaId) throw new Error("Elegí un rotable y consumible");
       const pieza = await prisma.pieza.findUnique({ where: { id: piezaId }, select: { unidadMedida: true } });
-      if (!pieza) throw new Error("La pieza elegida no existe");
+      if (!pieza) throw new Error("El rotable y consumible elegido no existe");
       await prisma.requerimientoItem.create({
         data: { requerimientoId, piezaId, cantidad, unidadMedida: pieza.unidadMedida },
       });
@@ -195,9 +195,9 @@ export async function updateItem(
 
     if (requerimiento.tipo === "PRODUCTO") {
       const piezaId = str(formData, "piezaId");
-      if (!piezaId) throw new Error("Elegí una pieza");
+      if (!piezaId) throw new Error("Elegí un rotable y consumible");
       const pieza = await prisma.pieza.findUnique({ where: { id: piezaId }, select: { unidadMedida: true } });
-      if (!pieza) throw new Error("La pieza elegida no existe");
+      if (!pieza) throw new Error("El rotable y consumible elegido no existe");
       await prisma.requerimientoItem.update({
         where: { id: itemId },
         data: { piezaId, servicioId: null, cantidad, unidadMedida: pieza.unidadMedida },

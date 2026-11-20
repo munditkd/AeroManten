@@ -61,7 +61,7 @@ function depositoUbicacionData(formData: FormData, aeronaveId: string | null) {
 
   const depositoId = str(formData, "depositoId");
   if (!depositoId) {
-    throw new Error("El depósito es obligatorio para un activo en depósito");
+    throw new Error("El depósito es obligatorio para un componente en depósito");
   }
   return { depositoId, ubicacionId: optionalRelationId(formData, "ubicacionId") };
 }

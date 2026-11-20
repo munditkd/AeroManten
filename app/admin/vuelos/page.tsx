@@ -33,7 +33,7 @@ export default async function CargaVuelosPage({
       <h1 className="text-2xl font-semibold text-gris-900">Carga de Vuelos</h1>
       <p className="mt-1 text-sm text-gris-500">
         Registrá los datos del vuelo y sumá las horas y los ciclos realizados a
-        una aeronave y a todos los activos montados en ella.
+        una aeronave y a todos los componentes montados en ella.
       </p>
 
       <div className="mt-8 max-w-xl">
@@ -116,7 +116,7 @@ export default async function CargaVuelosPage({
               <p className="mt-1 text-xs text-gris-500">
                 Las horas y ciclos que cargues acá se suman al total actual de
                 la aeronave y de cada uno de sus {aeronave.activos.length}{" "}
-                activo(s) montado(s), tanto en TSN como en TSO.
+                componente(s) montado(s), tanto en TSN como en TSO.
               </p>
               <form action={cargarVuelo} className="mt-4 space-y-3">
                 <input type="hidden" name="aeronaveId" value={aeronave.id} />
@@ -290,7 +290,7 @@ export default async function CargaVuelosPage({
 
             <div className="mt-6 rounded-lg border border-gris-200 bg-white p-6">
               <h2 className="text-sm font-semibold text-gris-900">
-                Activos montados en {aeronave.matricula}
+                Componentes montados en {aeronave.matricula}
               </h2>
               <ul className="mt-4 divide-y divide-gris-100">
                 {aeronave.activos.map((activo) => (
@@ -310,7 +310,7 @@ export default async function CargaVuelosPage({
                 ))}
                 {aeronave.activos.length === 0 && (
                   <li className="py-3 text-sm text-gris-500">
-                    Esta aeronave todavía no tiene activos montados.
+                    Esta aeronave todavía no tiene componentes montados.
                   </li>
                 )}
               </ul>

@@ -30,8 +30,8 @@ async function referenciasDeClase(claseId: string) {
     ]);
   return [
     { nombre: "Aeronaves", cantidad: aeronaves },
-    { nombre: "Activos", cantidad: activos },
-    { nombre: "Piezas", cantidad: piezas },
+    { nombre: "Componentes", cantidad: activos },
+    { nombre: "Rotables y Consumibles", cantidad: piezas },
     { nombre: "Mantenimientos Preventivos", cantidad: mantenimientosPreventivos },
     { nombre: "Órdenes de Trabajo", cantidad: ordenesTrabajo },
     { nombre: "Categorías", cantidad: categorias },
@@ -49,8 +49,8 @@ async function referenciasDeCategoria(categoriaId: string) {
     ]);
   return [
     { nombre: "Aeronaves", cantidad: aeronaves },
-    { nombre: "Activos", cantidad: activos },
-    { nombre: "Piezas", cantidad: piezas },
+    { nombre: "Componentes", cantidad: activos },
+    { nombre: "Rotables y Consumibles", cantidad: piezas },
     { nombre: "Mantenimientos Preventivos", cantidad: mantenimientosPreventivos },
     { nombre: "Órdenes de Trabajo", cantidad: ordenesTrabajo },
   ];

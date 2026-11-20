@@ -129,7 +129,7 @@ export default async function MantenimientoPreventivoPage({
               href="/admin/mantenimiento-preventivo/relacionar-mp"
               className="rounded-lg border border-gris-200 bg-white px-4 py-2 text-center text-sm font-medium text-celeste-700 hover:bg-celeste-50"
             >
-              Relacionar Activos/Aeronaves con MP
+              Relacionar Componentes/Aeronaves con MP
             </Link>
             <Link
               href="/admin/mantenimiento-preventivo/vencimientos-mp"

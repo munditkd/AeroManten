@@ -124,7 +124,7 @@ export async function deleteMantenimientoPreventivo(id: string) {
     prisma.ordenTrabajo.count({ where: { mantenimientoPreventivoId: id } }),
   ]);
   verificarSinReferencias([
-    { nombre: "Activos/Aeronaves relacionados", cantidad: relaciones },
+    { nombre: "Componentes/Aeronaves relacionados", cantidad: relaciones },
     { nombre: "Órdenes de Trabajo", cantidad: ordenesTrabajo },
   ]);
 

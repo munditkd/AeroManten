@@ -58,7 +58,7 @@ export default async function AdminPage() {
           </Link>
         </div>
         <div className="flex flex-col rounded-lg border border-gris-200 bg-white p-6">
-          <p className="text-sm font-medium text-gris-500">Activos</p>
+          <p className="text-sm font-medium text-gris-500">Componentes</p>
           <p className="mt-1 text-3xl font-semibold text-celeste-800">
             {activos}
           </p>
@@ -66,7 +66,7 @@ export default async function AdminPage() {
             href="/admin/activos"
             className="mt-4 inline-block rounded-md border border-celeste-700 px-4 py-2 text-center text-sm font-medium text-celeste-700 hover:bg-celeste-50"
           >
-            Ver activos
+            Ver componentes
           </Link>
         </div>
         <div className="flex flex-col rounded-lg border border-gris-200 bg-white p-6">
@@ -96,7 +96,7 @@ export default async function AdminPage() {
           </Link>
         </div>
         <div className="flex flex-col rounded-lg border border-gris-200 bg-white p-6">
-          <p className="text-sm font-medium text-gris-500">Piezas</p>
+          <p className="text-sm font-medium text-gris-500">Rotables y Consumibles</p>
           <p className="mt-1 text-3xl font-semibold text-celeste-800">
             {piezas}
           </p>
@@ -104,7 +104,7 @@ export default async function AdminPage() {
             href="/admin/piezas"
             className="mt-4 inline-block rounded-md border border-celeste-700 px-4 py-2 text-center text-sm font-medium text-celeste-700 hover:bg-celeste-50"
           >
-            Ver piezas
+            Ver rotables y consumibles
           </Link>
         </div>
         <div className="flex flex-col rounded-lg border border-gris-200 bg-white p-6">

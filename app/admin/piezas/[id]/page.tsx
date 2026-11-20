@@ -42,7 +42,7 @@ export default async function PiezaDetailPage({
   return (
     <div>
       <Link href="/admin/piezas" className="text-sm text-gris-500 hover:text-celeste-700">
-        ← Piezas
+        ← Rotables y Consumibles
       </Link>
 
       <h1 className="mt-2 text-2xl font-semibold text-gris-900">{pieza.nombre}</h1>
@@ -50,7 +50,7 @@ export default async function PiezaDetailPage({
 
       <div className="mt-8 grid gap-8 lg:grid-cols-2">
         <div className="rounded-lg border border-gris-200 bg-white p-6">
-          <h2 className="text-sm font-semibold text-gris-900">Datos de la pieza</h2>
+          <h2 className="text-sm font-semibold text-gris-900">Datos del rotable y consumible</h2>
           <ActionForm action={updatePiezaWithId} className="mt-4 space-y-3">
             <div>
               <label className="block text-xs font-medium text-gris-700">Nombre *</label>
@@ -124,10 +124,10 @@ export default async function PiezaDetailPage({
           <div className="mt-3">
             <ConfirmDeleteButton
               action={deletePiezaWithId}
-              mensaje={`¿Eliminar la pieza "${pieza.nombre}"? Esta acción no se puede deshacer.`}
+              mensaje={`¿Eliminar el rotable y consumible "${pieza.nombre}"? Esta acción no se puede deshacer.`}
               className="w-full rounded-md border border-red-200 py-2 text-sm font-medium text-red-600 hover:bg-red-50"
             >
-              Eliminar pieza
+              Eliminar rotable y consumible
             </ConfirmDeleteButton>
           </div>
         </div>
@@ -151,7 +151,7 @@ export default async function PiezaDetailPage({
             ))}
             {pieza.usos.length === 0 && (
               <li className="py-3 text-sm text-gris-500">
-                Todavía no se registró el uso de esta pieza en ninguna Tarea.
+                Todavía no se registró el uso de este rotable y consumible en ninguna Tarea.
               </li>
             )}
           </ul>

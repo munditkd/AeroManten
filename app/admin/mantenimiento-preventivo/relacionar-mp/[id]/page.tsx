@@ -53,7 +53,7 @@ export default async function RelacionMPDetailPage({
         href="/admin/mantenimiento-preventivo/relacionar-mp"
         className="text-sm text-gris-500 hover:text-celeste-700"
       >
-        ← Relacionar Activos/Aeronaves con MP
+        ← Relacionar Componentes/Aeronaves con MP
       </Link>
 
       <h1 className="mt-2 text-2xl font-semibold text-gris-900">
@@ -127,12 +127,12 @@ export default async function RelacionMPDetailPage({
             ) : (
               <p className="mt-4 text-sm text-gris-500">
                 {venc.estado === "nunca-realizado"
-                  ? `Todavía no se registró ninguna realización de este MP para ${esAeronave ? "esta aeronave" : "este activo"}.`
-                  : `El MP no tiene intervalos de horas, ciclos o meses cargados, o a ${esAeronave ? "la aeronave" : "el activo"} le falta el dato de horas/ciclos actuales.`}
+                  ? `Todavía no se registró ninguna realización de este MP para ${esAeronave ? "esta aeronave" : "este componente"}.`
+                  : `El MP no tiene intervalos de horas, ciclos o meses cargados, o a ${esAeronave ? "la aeronave" : "el componente"} le falta el dato de horas/ciclos actuales.`}
               </p>
             )}
             <p className="mt-4 text-xs text-gris-400">
-              Horas/ciclos actuales {esAeronave ? "de la aeronave" : "del activo"} (TSN):{" "}
+              Horas/ciclos actuales {esAeronave ? "de la aeronave" : "del componente"} (TSN):{" "}
               {horasActuales ?? "—"} h / {ciclosActuales ?? "—"} cy
             </p>
             <div className="mt-4 border-t border-gris-100 pt-4">
@@ -211,7 +211,7 @@ export default async function RelacionMPDetailPage({
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-gris-700">
-                    Horas {esAeronave ? "de la aeronave" : "del activo"}
+                    Horas {esAeronave ? "de la aeronave" : "del componente"}
                   </label>
                   <input
                     name="horas"
@@ -222,7 +222,7 @@ export default async function RelacionMPDetailPage({
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-gris-700">
-                    Ciclos {esAeronave ? "de la aeronave" : "del activo"}
+                    Ciclos {esAeronave ? "de la aeronave" : "del componente"}
                   </label>
                   <input
                     name="ciclos"

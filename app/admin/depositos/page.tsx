@@ -20,7 +20,7 @@ export default async function DepositosPage() {
     <div>
       <h1 className="text-2xl font-semibold text-gris-900">Depósitos y Ubicaciones</h1>
       <p className="mt-1 text-sm text-gris-500">
-        Lugares físicos donde se guardan Activos y Piezas. Cada Ubicación combina
+        Lugares físicos donde se guardan Componentes y Rotables y Consumibles. Cada Ubicación combina
         Pasillo-Estante-Columna-Fila en un solo código (ej. A-3-2-5).
       </p>
 

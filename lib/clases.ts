@@ -6,8 +6,8 @@ import { prisma } from "@/lib/prisma";
 // correspondientes (igual que con TABLAS_ESTADO en lib/estados.ts).
 export const ENTIDADES_CLASE = [
   { entidad: "Aeronave", label: "Aeronaves" },
-  { entidad: "Activo", label: "Activos" },
-  { entidad: "Pieza", label: "Piezas" },
+  { entidad: "Activo", label: "Componentes" },
+  { entidad: "Pieza", label: "Rotables y Consumibles" },
   { entidad: "MantenimientoPreventivo", label: "MP" },
   { entidad: "OrdenTrabajo", label: "OT" },
   { entidad: "Proveedor", label: "Proveedores" },

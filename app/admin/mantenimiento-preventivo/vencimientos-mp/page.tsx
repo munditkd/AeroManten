@@ -49,7 +49,7 @@ export default async function VencimientosMPPage() {
         Listado de MP con Vencimiento
       </h1>
       <p className="mt-1 text-sm text-gris-500">
-        Todos los mantenimientos preventivos relacionados con activos o aeronaves,
+        Todos los mantenimientos preventivos relacionados con componentes o aeronaves,
         ordenados del primero a vencer hasta el último.
       </p>
 
@@ -110,7 +110,7 @@ export default async function VencimientosMPPage() {
             {filas.length === 0 && (
               <tr>
                 <td colSpan={6} className="px-4 py-6 text-center text-gris-500">
-                  Todavía no hay activos ni aeronaves relacionados con MP.{" "}
+                  Todavía no hay componentes ni aeronaves relacionados con MP.{" "}
                   <Link
                     href="/admin/mantenimiento-preventivo/relacionar-mp"
                     className="text-celeste-700 hover:underline"

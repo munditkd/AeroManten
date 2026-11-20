@@ -225,7 +225,7 @@ export default async function RequerimientoDetailPage({
           <div className="rounded-lg border border-gris-200 bg-white p-6">
             <h2 className="text-sm font-semibold text-gris-900">Ítems</h2>
             <p className="mt-1 text-xs text-gris-400">
-              Lo pedido sale del catálogo de {requerimiento.tipo === "PRODUCTO" ? "Piezas" : "Servicios"},
+              Lo pedido sale del catálogo de {requerimiento.tipo === "PRODUCTO" ? "Rotables y Consumibles" : "Servicios"},
               nunca texto libre, para poder agrupar pedidos iguales entre requerimientos.
             </p>
 
@@ -248,7 +248,7 @@ export default async function RequerimientoDetailPage({
             >
               <div className="flex-1 basis-full sm:basis-auto">
                 <label className="block text-xs font-medium text-gris-700">
-                  {requerimiento.tipo === "PRODUCTO" ? "Pieza" : "Servicio"}
+                  {requerimiento.tipo === "PRODUCTO" ? "Rotable y Consumible" : "Servicio"}
                 </label>
                 <select
                   name={requerimiento.tipo === "PRODUCTO" ? "piezaId" : "servicioId"}
@@ -257,7 +257,7 @@ export default async function RequerimientoDetailPage({
                   className="mt-1 w-full rounded-md border border-gris-300 px-2 py-1.5 text-sm focus:border-celeste-600 focus:outline-none"
                 >
                   <option value="" disabled>
-                    {requerimiento.tipo === "PRODUCTO" ? "Elegí una pieza" : "Elegí un servicio"}
+                    {requerimiento.tipo === "PRODUCTO" ? "Elegí un rotable y consumible" : "Elegí un servicio"}
                   </option>
                   {opcionesCatalogo.map((op) => (
                     <option key={op.id} value={op.id}>
@@ -270,7 +270,7 @@ export default async function RequerimientoDetailPage({
                     Todavía no hay{" "}
                     {requerimiento.tipo === "PRODUCTO" ? (
                       <Link href="/admin/piezas" className="text-celeste-700 hover:underline">
-                        piezas cargadas
+                        rotables y consumibles cargados
                       </Link>
                     ) : (
                       <Link href="/admin/servicios" className="text-celeste-700 hover:underline">

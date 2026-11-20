@@ -49,13 +49,13 @@ export default async function ActivosPage({
     ? aeronaves.find((aeronave) => aeronave.id === aeronaveId)
     : undefined;
 
-  let tituloListado = "Todos los Activos";
+  let tituloListado = "Todos los Componentes";
   if (vista === "deposito") {
-    tituloListado = "Activos en Depósito";
+    tituloListado = "Componentes en Depósito";
   } else if (vista === "montados") {
     tituloListado = aeronaveSeleccionada
-      ? `Activos Montados sobre ${aeronaveSeleccionada.matricula}`
-      : "Activos Montados";
+      ? `Componentes Montados sobre ${aeronaveSeleccionada.matricula}`
+      : "Componentes Montados";
   }
 
   const pill = (active: boolean) =>
@@ -67,9 +67,9 @@ export default async function ActivosPage({
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-gris-900">Activos</h1>
+      <h1 className="text-2xl font-semibold text-gris-900">Componentes</h1>
       <p className="mt-1 text-sm text-gris-500">
-        Componentes de las aeronaves: motores, hélices, transponders, etc. Un activo
+        Componentes de las aeronaves: motores, hélices, transponders, etc. Un componente
         puede estar montado en una aeronave o en depósito como repuesto.
       </p>
 
@@ -77,7 +77,7 @@ export default async function ActivosPage({
         <div>
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <Link href="/admin/activos" className={pill(!vista)}>
-              Todos los Activos
+              Todos los Componentes
             </Link>
             <MontadosFilter
               aeronaves={aeronaves}
@@ -85,7 +85,7 @@ export default async function ActivosPage({
               active={vista === "montados"}
             />
             <Link href="/admin/activos?vista=deposito" className={pill(vista === "deposito")}>
-              Activos en Depósito
+              Componentes en Depósito
             </Link>
           </div>
 
@@ -193,9 +193,9 @@ export default async function ActivosPage({
                       className="px-4 py-6 text-center text-gris-500"
                     >
                       {vista === "deposito"
-                        ? "No hay activos en depósito."
+                        ? "No hay componentes en depósito."
                         : vista === "montados"
-                          ? "No hay activos montados con ese filtro."
+                          ? "No hay componentes montados con ese filtro."
                           : "Todavía no hay componentes cargados."}
                     </td>
                   </tr>
@@ -214,7 +214,7 @@ export default async function ActivosPage({
               <p className="mt-4 text-sm text-gris-500">
                 Primero tenés que{" "}
                 <Link href="/admin/clases" className="text-celeste-700 hover:underline">
-                  crear una Clase para Activos
+                  crear una Clase para Componentes
                 </Link>
                 .
               </p>

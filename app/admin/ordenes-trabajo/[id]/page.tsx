@@ -223,13 +223,13 @@ export default async function OrdenTrabajoDetailPage({
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-gris-700">Activo</label>
+                <label className="block text-xs font-medium text-gris-700">Componente</label>
                 <select
                   name="activoId"
                   defaultValue={ot.activoId ?? ""}
                   className="mt-1 w-full rounded-md border border-gris-300 px-3 py-2 text-sm focus:border-celeste-600 focus:outline-none"
                 >
-                  <option value="">Sin activo específico</option>
+                  <option value="">Sin componente específico</option>
                   {activos.map((activo) => (
                     <option key={activo.id} value={activo.id}>
                       {activo.clase.nombre} {activo.aeronave ? `(${activo.aeronave.matricula})` : "(depósito)"}
@@ -535,7 +535,7 @@ export default async function OrdenTrabajoDetailPage({
 
                       <div className="mt-4 border-t border-gris-100 pt-4">
                         <p className="text-xs font-semibold uppercase tracking-wide text-gris-700">
-                          Piezas utilizadas
+                          Rotables y Consumibles utilizados
                         </p>
                         <ul className="mt-2 divide-y divide-gris-100">
                           {tarea.piezas.map((uso) => {
@@ -564,7 +564,7 @@ export default async function OrdenTrabajoDetailPage({
                           })}
                           {tarea.piezas.length === 0 && (
                             <li className="py-2 text-sm text-gris-500">
-                              Todavía no se usaron piezas en esta tarea.
+                              Todavía no se usaron rotables y consumibles en esta tarea.
                             </li>
                           )}
                         </ul>
@@ -584,7 +584,7 @@ export default async function OrdenTrabajoDetailPage({
                               className="mt-1 w-full rounded-md border border-gris-300 px-2 py-1.5 text-sm focus:border-celeste-600 focus:outline-none"
                             >
                               <option value="" disabled>
-                                Elegí una pieza
+                                Elegí un rotable y consumible
                               </option>
                               {piezas.map((pieza) => (
                                 <option key={pieza.id} value={pieza.id}>

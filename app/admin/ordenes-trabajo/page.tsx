@@ -81,7 +81,7 @@ export default async function OrdenesTrabajoPage({
               active={vista === "aeronave"}
             />
             <Link href="/admin/ordenes-trabajo?vista=libres" className={pill(vista === "libres")}>
-              Activos Libres
+              Componentes Libres
             </Link>
           </div>
 

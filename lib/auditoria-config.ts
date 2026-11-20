@@ -49,7 +49,7 @@ export const TABLAS_AUDITABLES: TablaAuditable[] = [
   },
   {
     tabla: "Activo",
-    label: "Activos",
+    label: "Componentes",
     delegate: "activo",
     campos: [
       { nombre: "codigo", label: "Código" },
@@ -100,7 +100,7 @@ export const TABLAS_AUDITABLES: TablaAuditable[] = [
       { nombre: "estadoId", label: "Estado" },
       { nombre: "departamento", label: "Departamento" },
       { nombre: "aeronaveId", label: "Aeronave" },
-      { nombre: "activoId", label: "Activo" },
+      { nombre: "activoId", label: "Componente" },
       { nombre: "mantenimientoPreventivoId", label: "Mantenimiento preventivo" },
       { nombre: "fechaInicio", label: "Fecha inicio" },
       { nombre: "fechaFinPlanificado", label: "Fecha fin planificado" },
@@ -191,7 +191,7 @@ export const RESOLVERS_FK: Record<
   categoriaId: { delegate: "categoria", etiqueta: (r) => String(r.nombre ?? "") },
   propietarioId: { delegate: "propietario", etiqueta: (r) => String(r.nombre ?? "") },
   aeronaveId: { delegate: "aeronave", etiqueta: (r) => String(r.matricula ?? "") },
-  activoId: { delegate: "activo", etiqueta: (r) => `Activo #${r.codigo ?? ""}` },
+  activoId: { delegate: "activo", etiqueta: (r) => `Componente #${r.codigo ?? ""}` },
   mantenimientoPreventivoId: {
     delegate: "mantenimientoPreventivo",
     etiqueta: (r) => String(r.codigo ?? ""),

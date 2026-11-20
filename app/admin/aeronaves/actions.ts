@@ -134,7 +134,7 @@ export async function deleteAeronave(id: string) {
       prisma.registroVuelo.count({ where: { aeronaveId: id } }),
     ]);
   verificarSinReferencias([
-    { nombre: "Activos", cantidad: activos },
+    { nombre: "Componentes", cantidad: activos },
     { nombre: "Registros de mantenimiento", cantidad: mantenimientos },
     { nombre: "Mantenimientos preventivos relacionados", cantidad: mantenimientosPreventivos },
     { nombre: "Órdenes de Trabajo", cantidad: ordenesTrabajo },

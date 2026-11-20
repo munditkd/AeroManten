@@ -308,7 +308,7 @@ export default async function AeronaveDetailPage({
 
           <div className="rounded-lg border border-gris-200 bg-white p-6">
             <h2 className="text-sm font-semibold text-gris-900">
-              Componentes / Activos
+              Componentes
             </h2>
             <ul className="mt-4 divide-y divide-gris-100">
               {aeronave.activos.map((activo) => (

@@ -36,7 +36,7 @@ export function MontadosFilter({
             : "border-gris-300 text-gris-700 hover:bg-gris-50"
         }`}
       >
-        Activos montados
+        Componentes montados
       </button>
 
       {open && (

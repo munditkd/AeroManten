@@ -23,8 +23,8 @@ async function referenciasDeDeposito(depositoId: string) {
   ]);
   return [
     { nombre: "Ubicaciones", cantidad: ubicaciones },
-    { nombre: "Activos", cantidad: activos },
-    { nombre: "Piezas", cantidad: piezas },
+    { nombre: "Componentes", cantidad: activos },
+    { nombre: "Rotables y Consumibles", cantidad: piezas },
   ];
 }
 
@@ -34,8 +34,8 @@ async function referenciasDeUbicacion(ubicacionId: string) {
     prisma.pieza.count({ where: { ubicacionId } }),
   ]);
   return [
-    { nombre: "Activos", cantidad: activos },
-    { nombre: "Piezas", cantidad: piezas },
+    { nombre: "Componentes", cantidad: activos },
+    { nombre: "Rotables y Consumibles", cantidad: piezas },
   ];
 }
 

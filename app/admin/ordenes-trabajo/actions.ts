@@ -242,7 +242,7 @@ export async function addTareaPieza(
     const piezaId = str(formData, "piezaId");
     const cantidad = num(formData, "cantidad");
     if (!piezaId || cantidad === undefined || cantidad <= 0) {
-      throw new Error("Elegí una pieza y una cantidad mayor a cero");
+      throw new Error("Elegí un rotable y consumible y una cantidad mayor a cero");
     }
 
     await prisma.$transaction(async (tx) => {

@@ -12,7 +12,7 @@ export default async function EstadosPage() {
     <div>
       <h1 className="text-2xl font-semibold text-gris-900">Estados</h1>
       <p className="mt-1 text-sm text-gris-500">
-        Tabla genérica de estados usada por Órdenes de Trabajo, Activos y
+        Tabla genérica de estados usada por Órdenes de Trabajo, Componentes y
         Aeronaves. RSTATUS es la categoría fija de la que depende el color y
         la lógica del sistema; STATUS es la etiqueta que ves en pantalla.
       </p>
@@ -130,7 +130,7 @@ export default async function EstadosPage() {
                   ))}
                 </select>
                 <p className="mt-1 text-xs text-gris-400">
-                  Para OT/Requerimiento: ABIERTA/CERRADA. Para Activo/Aeronave:
+                  Para OT/Requerimiento: ABIERTA/CERRADA. Para Componente/Aeronave:
                   OPERATIVO/NO_OPERATIVO/BAJA. Para Cotización: ACEPTADA/RECHAZADA (también puede
                   usar ABIERTA/CERRADA para estados intermedios). Aceptar una Cotización cierra
                   sola el Requerimiento si existe un estado CERRADA cargado para Requerimiento.

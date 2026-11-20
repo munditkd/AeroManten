@@ -45,7 +45,7 @@ export function AeronaveActivoSelector({
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-gris-700">Activo</label>
+        <label className="block text-xs font-medium text-gris-700">Componente</label>
         <select
           key={aeronaveId}
           name="activoId"
@@ -54,8 +54,8 @@ export function AeronaveActivoSelector({
         >
           <option value="">
             {aeronaveId
-              ? "Ningún activo (la OT es sobre la aeronave completa)"
-              : "Ningún activo específico"}
+              ? "Ningún componente (la OT es sobre la aeronave completa)"
+              : "Ningún componente específico"}
           </option>
           {activosFiltrados.map((activo) => (
             <option key={activo.id} value={activo.id}>
@@ -66,8 +66,8 @@ export function AeronaveActivoSelector({
         {activosFiltrados.length === 0 && (
           <p className="mt-1 text-xs text-gris-400">
             {aeronaveId
-              ? "Esta aeronave no tiene activos montados."
-              : "No hay activos en depósito."}
+              ? "Esta aeronave no tiene componentes montados."
+              : "No hay componentes en depósito."}
           </p>
         )}
       </div>

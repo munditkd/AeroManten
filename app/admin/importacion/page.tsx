@@ -10,7 +10,7 @@ export default async function ImportacionPage({
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-gris-900">Importación de Activos</h1>
+      <h1 className="text-2xl font-semibold text-gris-900">Importación de Componentes</h1>
       <p className="mt-1 text-sm text-gris-500">
         Carga masiva de componentes desde un archivo Excel. Se revisa todo el archivo antes de
         importar: si hay algún error, no se carga nada hasta corregirlo.
@@ -18,7 +18,7 @@ export default async function ImportacionPage({
 
       {importados && (
         <p className="mt-4 rounded-md border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-700">
-          Se importaron {importados} activo(s) correctamente.
+          Se importaron {importados} componente(s) correctamente.
         </p>
       )}
 
@@ -43,7 +43,7 @@ export default async function ImportacionPage({
           <ul className="mt-2 space-y-1 text-xs text-gris-500">
             <li>
               <strong className="text-gris-700">Clase</strong> — obligatoria; tiene que coincidir
-              con una Clase ya cargada para Activos en Administración &gt; Clases y Categorías.
+              con una Clase ya cargada para Componentes en Administración &gt; Clases y Categorías.
             </li>
             <li>
               <strong className="text-gris-700">Deposito</strong> — obligatorio; tiene que
@@ -63,11 +63,11 @@ export default async function ImportacionPage({
             </li>
             <li>
               <strong className="text-gris-700">Estado</strong> — opcional; tiene que coincidir
-              con un estado ya cargado para Activos. Vacío = sin clasificar.
+              con un estado ya cargado para Componentes. Vacío = sin clasificar.
             </li>
           </ul>
           <p className="mt-4 text-xs text-gris-400">
-            Un activo se considera duplicado (y no se importa) si ya existe otro con la misma
+            Un componente se considera duplicado (y no se importa) si ya existe otro con la misma
             combinación de Fabricante + Numero de Parte + Numero de Serie.
           </p>
         </div>

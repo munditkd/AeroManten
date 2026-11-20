@@ -47,7 +47,7 @@ function normalizar(texto: string) {
 
 export async function generarPlantillaActivos(): Promise<Buffer> {
   const workbook = new ExcelJS.Workbook();
-  const hoja = workbook.addWorksheet("Activos");
+  const hoja = workbook.addWorksheet("Componentes");
 
   hoja.columns = COLUMNAS.map((columna) => ({ header: columna.header, width: 22 }));
   hoja.getRow(1).font = { bold: true };
@@ -292,7 +292,7 @@ export async function validarArchivoActivos(
     if (textoEstado) {
       const id = estadoPorTexto.get(normalizar(textoEstado));
       if (!id) {
-        errroresFila.push(`El estado "${textoEstado}" no existe para Activos`);
+        errroresFila.push(`El estado "${textoEstado}" no existe para Componentes`);
       } else {
         estadoId = id;
       }
@@ -302,7 +302,7 @@ export async function validarArchivoActivos(
       const clave = `${normalizar(marca)}|${normalizar(modelo)}|${normalizar(numeroSerie)}`;
       if (combinacionesExistentes.has(clave)) {
         errroresFila.push(
-          `Ya existe un activo con ese Fabricante + Numero de Parte + Numero de Serie`
+          `Ya existe un componente con ese Fabricante + Numero de Parte + Numero de Serie`
         );
       } else if (combinacionesEnArchivo.has(clave)) {
         errroresFila.push(

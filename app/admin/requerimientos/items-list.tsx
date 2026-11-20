@@ -147,7 +147,7 @@ export function ItemsList({
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
-  const catalogoLabel = tipoLabel === "pieza" ? "Pieza" : "Servicio";
+  const catalogoLabel = tipoLabel === "pieza" ? "Rotable y Consumible" : "Servicio";
 
   function toggleSeleccionado(itemId: string, marcado: boolean) {
     setSeleccionados((prev) => {

@@ -225,7 +225,7 @@ function construirHtmlReporteOT({ ot, configuracion }: DatosReporte): string {
         <th>Fecha</th>
         <th class="num">Horas</th>
         <th class="num">Costo</th>
-        <th>Piezas utilizadas</th>
+        <th>Rotables y Consumibles utilizados</th>
       </tr>
     </thead>
     <tbody>
@@ -341,7 +341,7 @@ export async function generarExcelOT(id: string): Promise<{ buffer: Buffer; codi
   hoja.getCell(`A${fila}`).font = { bold: true };
   fila++;
 
-  const encabezadoTareas = ["Descripción", "Estado", "Operario", "Fecha", "Horas", "Costo", "Piezas utilizadas"];
+  const encabezadoTareas = ["Descripción", "Estado", "Operario", "Fecha", "Horas", "Costo", "Rotables y Consumibles utilizados"];
   encabezadoTareas.forEach((texto, i) => {
     const celda = hoja.getCell(fila, i + 1);
     celda.value = texto;

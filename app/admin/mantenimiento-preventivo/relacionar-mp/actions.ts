@@ -43,7 +43,7 @@ export async function createRelaciones(formData: FormData) {
     .filter((value): value is string => typeof value === "string" && value !== "");
 
   if ((!activoId && !aeronaveId) || mpIds.length === 0) {
-    throw new Error("Elegí un activo o aeronave y al menos un mantenimiento preventivo");
+    throw new Error("Elegí un componente o aeronave y al menos un mantenimiento preventivo");
   }
 
   if (activoId) {

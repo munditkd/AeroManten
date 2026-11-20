@@ -6,11 +6,11 @@ import { useEffect, useRef, useState } from "react";
 const ITEMS = [
   { href: "/admin/propietarios", label: "Propietario" },
   { href: "/admin/aeronaves", label: "Aeronaves" },
-  { href: "/admin/activos", label: "Activos" },
+  { href: "/admin/activos", label: "Componentes" },
   { href: "/admin/vuelos", label: "Carga de Vuelos" },
   { href: "/admin/mantenimiento-preventivo", label: "Mantenimiento Preventivo" },
   { href: "/admin/ordenes-trabajo", label: "Órdenes de Trabajo" },
-  { href: "/admin/piezas", label: "Piezas" },
+  { href: "/admin/piezas", label: "Rotables y Consumibles" },
   { href: "/admin/servicios", label: "Servicios" },
   { href: "/admin/requerimientos", label: "Requerimientos" },
 ];

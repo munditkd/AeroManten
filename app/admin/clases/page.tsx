@@ -30,7 +30,7 @@ export default async function ClasesPage({
     <div>
       <h1 className="text-2xl font-semibold text-gris-900">Clases y Categorías</h1>
       <p className="mt-1 text-sm text-gris-500">
-        Catálogo compartido para agrupar Aeronaves, Activos, Piezas, Mantenimiento Preventivo y
+        Catálogo compartido para agrupar Aeronaves, Componentes, Rotables y Consumibles, Mantenimiento Preventivo y
         Órdenes de Trabajo. Cada Categoría pertenece a una Clase, y cada Clase es de una sola
         entidad.
       </p>

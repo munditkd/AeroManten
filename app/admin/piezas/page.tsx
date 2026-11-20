@@ -37,7 +37,7 @@ export default async function PiezasPage({
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-gris-900">Piezas</h1>
+      <h1 className="text-2xl font-semibold text-gris-900">Rotables y Consumibles</h1>
       <p className="mt-1 text-sm text-gris-500">
         Insumos sin número de serie usados en mantenimiento (caños, aceite, grasa, etc.), con
         unidad de medida y stock propios. Se consumen desde las Tareas de una Orden de Trabajo.
@@ -47,7 +47,7 @@ export default async function PiezasPage({
         <div>
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <Link href="/admin/piezas" className={pill(!claseId)}>
-              Todas las Piezas
+              Todos los Rotables y Consumibles
             </Link>
             {clases.map((clase) => (
               <Link
@@ -110,7 +110,7 @@ export default async function PiezasPage({
                 {piezas.length === 0 && (
                   <tr>
                     <td colSpan={8} className="px-4 py-6 text-center text-gris-500">
-                      {claseId ? "No hay piezas con esa clase." : "Todavía no hay piezas cargadas."}
+                      {claseId ? "No hay rotables y consumibles con esa clase." : "Todavía no hay rotables y consumibles cargados."}
                     </td>
                   </tr>
                 )}
@@ -121,7 +121,7 @@ export default async function PiezasPage({
 
         <div>
           <div className="rounded-lg border border-gris-200 bg-white p-6">
-            <h2 className="text-sm font-semibold text-gris-900">Nueva pieza</h2>
+            <h2 className="text-sm font-semibold text-gris-900">Nuevo rotable y consumible</h2>
             {depositos.length === 0 && (
               <p className="mt-4 text-sm text-gris-500">
                 Primero tenés que{" "}
@@ -186,7 +186,7 @@ export default async function PiezasPage({
                 type="submit"
                 className="w-full rounded-md bg-celeste-700 py-2 text-sm font-medium text-white hover:bg-celeste-800"
               >
-                Crear pieza
+                Crear rotable y consumible
               </button>
             </ActionForm>
           </div>
