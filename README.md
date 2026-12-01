@@ -17,13 +17,10 @@ proveedores, bitácora de vuelos y auditoría de cambios y accesos.
   SMTP directo (los puertos SMTP suelen estar bloqueados en los hostings).
 - **Puppeteer** + **ExcelJS** para generar reportes (PDF / JPG / Excel).
 
-## Entornos
+## Entorno de producción
 
-El proyecto corre en **dos entornos de producción** independientes, los dos
-documentados en [DEPLOY.md](DEPLOY.md):
-
-- **Hostinger / cPanel** → `aeromanten.com.ar`
-- **Droplet DigitalOcean "doliarg"** → `157.230.212.99` (PM2 + nginx)
+El proyecto corre en un **droplet de DigitalOcean** ("doliarg", `157.230.212.99`,
+PM2 + nginx), documentado en [DEPLOY.md](DEPLOY.md).
 
 El código vive en [github.com/munditkd/AeroManten](https://github.com/munditkd/AeroManten),
 rama única `main`.
@@ -82,6 +79,4 @@ MySQL de **XAMPP** — hay que tenerlo levantado antes de arrancar la app).
 
 ## Documentación relacionada
 
-- [DEPLOY.md](DEPLOY.md) — desplegar en los dos entornos de producción.
-- [PRISMA_ENGINES_SETUP.md](PRISMA_ENGINES_SETUP.md) — workaround de los motores
-  de Prisma en Hostinger (motor pre-descargado + `db push` manual).
+- [DEPLOY.md](DEPLOY.md) — desplegar en el droplet de DigitalOcean.
