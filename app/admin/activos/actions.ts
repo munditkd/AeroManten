@@ -36,6 +36,7 @@ function optionalRelationId(formData: FormData, key: string): string | null {
 
 function activoData(formData: FormData) {
   return {
+    descripcion: str(formData, "descripcion"),
     marca: str(formData, "marca"),
     modelo: str(formData, "modelo"),
     numeroSerie: str(formData, "numeroSerie"),
@@ -51,19 +52,28 @@ function activoData(formData: FormData) {
   };
 }
 
-// Un activo montado en una aeronave no está en depósito: si se manda
-// aeronaveId, depositoId/ubicacionId se fuerzan a null sin importar lo que
-// venga en el formulario (el selector ya los oculta del lado del cliente,
-// esto es el resguardo del lado del servidor). Si no hay aeronave, el
-// depósito pasa a ser obligatorio.
-function depositoUbicacionData(formData: FormData, aeronaveId: string | null) {
-  if (aeronaveId) return { depositoId: null, ubicacionId: null };
+// Un componente montado no está en depósito: si montado=true,
+// depositoId/ubicacionId se fuerzan a null sin importar lo que venga en el
+// formulario (el selector ya los oculta del lado del cliente, esto es el
+// resguardo del lado del servidor). Si está en depósito, depósito y ubicación
+// son opcionales.
+function depositoUbicacionData(formData: FormData, montado: boolean) {
+  if (montado) return { depositoId: null, ubicacionId: null };
 
-  const depositoId = str(formData, "depositoId");
-  if (!depositoId) {
-    throw new Error("El depósito es obligatorio para un componente en depósito");
-  }
-  return { depositoId, ubicacionId: optionalRelationId(formData, "ubicacionId") };
+  return {
+    depositoId: optionalRelationId(formData, "depositoId"),
+    ubicacionId: optionalRelationId(formData, "ubicacionId"),
+  };
+}
+
+// Campos obligatorios comunes a crear y editar un componente. Lanza con un
+// mensaje claro si falta alguno. El resto (aeronave/clase) se valida aparte
+// porque son relaciones.
+function validarObligatorios(formData: FormData) {
+  if (!str(formData, "descripcion")) throw new Error("La descripción es obligatoria");
+  if (!str(formData, "marca")) throw new Error("El fabricante es obligatorio");
+  if (!str(formData, "modelo")) throw new Error("El número de parte es obligatorio");
+  if (!str(formData, "numeroSerie")) throw new Error("El número de serie es obligatorio");
 }
 
 export async function createActivo(formData: FormData) {
@@ -74,12 +84,18 @@ export async function createActivo(formData: FormData) {
     throw new Error("La clase es obligatoria");
   }
   const aeronaveId = optionalRelationId(formData, "aeronaveId");
+  if (!aeronaveId) {
+    throw new Error("La aeronave es obligatoria");
+  }
+  validarObligatorios(formData);
+  const montado = formData.get("montado") === "true";
 
   await prisma.activo.create({
     data: {
       claseId,
       aeronaveId,
-      ...depositoUbicacionData(formData, aeronaveId),
+      montado,
+      ...depositoUbicacionData(formData, montado),
       ...activoData(formData),
     },
   });
@@ -94,6 +110,9 @@ export async function updateActivo(id: string, formData: FormData) {
   const claseId = str(formData, "claseId");
   if (!claseId) throw new Error("La clase es obligatoria");
   const aeronaveId = optionalRelationId(formData, "aeronaveId");
+  if (!aeronaveId) throw new Error("La aeronave es obligatoria");
+  validarObligatorios(formData);
+  const montado = formData.get("montado") === "true";
 
   const before = await prisma.activo.findUnique({
     where: { id },
@@ -105,7 +124,8 @@ export async function updateActivo(id: string, formData: FormData) {
     data: {
       claseId,
       aeronaveId,
-      ...depositoUbicacionData(formData, aeronaveId),
+      montado,
+      ...depositoUbicacionData(formData, montado),
       ...activoData(formData),
     },
   });

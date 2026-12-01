@@ -323,6 +323,17 @@ export default async function AeronaveDetailPage({
                     {[activo.marca, activo.modelo].filter(Boolean).join(" ") ||
                       "Sin marca/modelo cargado"}
                   </p>
+                  <p className="mt-1">
+                    {activo.montado ? (
+                      <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
+                        Montado
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-gris-100 px-2 py-0.5 text-xs text-gris-600">
+                        En depósito
+                      </span>
+                    )}
+                  </p>
                 </li>
               ))}
               {aeronave.activos.length === 0 && (
@@ -337,42 +348,62 @@ export default async function AeronaveDetailPage({
             <h2 className="text-sm font-semibold text-gris-900">
               Agregar componente
             </h2>
+            <p className="mt-1 text-xs text-gris-500">
+              Se agrega montado en esta aeronave. Para uno en depósito, usá la
+              pantalla de Componentes.
+            </p>
             <form action={createActivo} className="mt-4 space-y-3">
               <input type="hidden" name="aeronaveId" value={aeronave.id} />
-              <ClaseCategoriaSelector
-                clases={clasesActivo}
-                categorias={categoriasActivo}
-                claseRequerida
-              />
+              <input type="hidden" name="montado" value="true" />
+              <div>
+                <label className="block text-xs font-medium text-gris-700">
+                  Descripción *
+                </label>
+                <textarea
+                  name="descripcion"
+                  required
+                  rows={2}
+                  maxLength={150}
+                  className="mt-1 w-full rounded-md border border-gris-300 px-3 py-2 text-sm focus:border-celeste-600 focus:outline-none"
+                />
+              </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-gris-700">
-                    Fabricante
+                    Fabricante *
                   </label>
                   <input
                     name="marca"
+                    required
                     className="mt-1 w-full rounded-md border border-gris-300 px-3 py-2 text-sm focus:border-celeste-600 focus:outline-none"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-gris-700">
-                    Número de Parte
+                    Número de Parte *
                   </label>
                   <input
                     name="modelo"
+                    required
                     className="mt-1 w-full rounded-md border border-gris-300 px-3 py-2 text-sm focus:border-celeste-600 focus:outline-none"
                   />
                 </div>
               </div>
               <div>
                 <label className="block text-xs font-medium text-gris-700">
-                  Número de serie
+                  Número de serie *
                 </label>
                 <input
                   name="numeroSerie"
+                  required
                   className="mt-1 w-full rounded-md border border-gris-300 px-3 py-2 text-sm focus:border-celeste-600 focus:outline-none"
                 />
               </div>
+              <ClaseCategoriaSelector
+                clases={clasesActivo}
+                categorias={categoriasActivo}
+                claseRequerida
+              />
               <div>
                 <label className="block text-xs font-medium text-gris-700">
                   Fecha de fabricación

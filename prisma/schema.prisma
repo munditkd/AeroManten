@@ -180,6 +180,10 @@ model Aeronave {
 model Activo {
   id               String    @id @default(cuid())
   codigo           Int       @unique @default(autoincrement())
+  // Descripción breve del componente (texto libre). Obligatoria a nivel de
+  // aplicación (ver createActivo/updateActivo); nullable en la base por los
+  // componentes viejos cargados antes de que existiera este campo.
+  descripcion      String?   @db.VarChar(150)
   marca            String?
   modelo           String?
   numeroSerie      String?
@@ -190,17 +194,21 @@ model Activo {
   ciclosTSO        Int?
   mesesTSN         Int?
   mesesTSO         Int?
-  // Null = en depósito / como repuesto, sin montar en ninguna aeronave.
+  // Aeronave a la que PERTENECE el componente (aunque esté en depósito).
+  // Obligatorio al crear (se valida en createActivo); queda null solo en los
+  // componentes viejos que todavía no se asignaron a una aeronave.
   aeronaveId       String?
+  // true = montado/instalado en su aeronave; false = en depósito como repuesto.
+  // Las horas/ciclos de un vuelo solo se acumulan a los componentes montados.
+  montado          Boolean   @default(false)
   // Null = todavía sin clasificar. Se completa a mano por ahora.
   estadoId         String?
   // Clase es obligatoria (reemplaza al viejo campo de texto libre "Tipo").
   claseId          String
   categoriaId      String?
-  // Depósito obligatorio SOLO si el activo está en depósito (aeronaveId
-  // null); si está montado en una aeronave, queda null (no corresponde
-  // depósito/ubicación — ver createActivo/updateActivo). Ubicación dentro
-  // del depósito, siempre opcional.
+  // Depósito obligatorio SOLO si el componente está en depósito (montado =
+  // false); si está montado, queda null (no corresponde depósito/ubicación —
+  // ver createActivo/updateActivo). Ubicación dentro del depósito, opcional.
   depositoId       String?
   ubicacionId      String?
   createdAt        DateTime  @default(now())

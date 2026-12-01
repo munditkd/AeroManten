@@ -12,7 +12,7 @@ import { obtenerEstados } from "@/lib/estados";
 import { obtenerClases, obtenerCategoriasDeEntidad } from "@/lib/clases";
 import { obtenerDepositos, obtenerUbicaciones } from "@/lib/depositos";
 import { ClaseCategoriaSelector } from "@/app/_components/clase-categoria-selector";
-import { AeronaveDepositoSelector } from "../aeronave-deposito-selector";
+import { AeronaveSelect, MontadoDepositoSelector } from "../aeronave-deposito-selector";
 
 function toDateInput(value: Date | null | undefined) {
   return value ? value.toISOString().slice(0, 10) : "";
@@ -73,21 +73,12 @@ export default async function ActivoDetailPage({
 
   return (
     <div>
-      {activo.aeronave ? (
-        <Link
-          href={`/admin/aeronaves/${activo.aeronaveId}`}
-          className="text-sm text-gris-500 hover:text-celeste-700"
-        >
-          ← {activo.aeronave.matricula}
-        </Link>
-      ) : (
-        <Link
-          href="/admin/activos"
-          className="text-sm text-gris-500 hover:text-celeste-700"
-        >
-          ← Componentes
-        </Link>
-      )}
+      <Link
+        href="/admin/activos"
+        className="text-sm text-gris-500 hover:text-celeste-700"
+      >
+        ← Componentes
+      </Link>
 
       <h1 className="mt-2 text-2xl font-semibold text-gris-900">
         {activo.clase.nombre}
@@ -100,6 +91,65 @@ export default async function ActivoDetailPage({
             Datos del componente
           </h2>
           <form action={updateActivoWithId} className="mt-4 space-y-3">
+            <AeronaveSelect
+              aeronaves={aeronaves}
+              aeronaveIdInicial={activo.aeronaveId ?? ""}
+            />
+            <div>
+              <label className="block text-xs font-medium text-gris-700">
+                Descripción *
+              </label>
+              <textarea
+                name="descripcion"
+                required
+                rows={2}
+                maxLength={150}
+                defaultValue={activo.descripcion ?? ""}
+                className="mt-1 w-full rounded-md border border-gris-300 px-3 py-2 text-sm focus:border-celeste-600 focus:outline-none"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-medium text-gris-700">
+                  Fabricante *
+                </label>
+                <input
+                  name="marca"
+                  required
+                  defaultValue={activo.marca ?? ""}
+                  className="mt-1 w-full rounded-md border border-gris-300 px-3 py-2 text-sm focus:border-celeste-600 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-gris-700">
+                  Número de Parte *
+                </label>
+                <input
+                  name="modelo"
+                  required
+                  defaultValue={activo.modelo ?? ""}
+                  className="mt-1 w-full rounded-md border border-gris-300 px-3 py-2 text-sm focus:border-celeste-600 focus:outline-none"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-gris-700">
+                Número de serie *
+              </label>
+              <input
+                name="numeroSerie"
+                required
+                defaultValue={activo.numeroSerie ?? ""}
+                className="mt-1 w-full rounded-md border border-gris-300 px-3 py-2 text-sm focus:border-celeste-600 focus:outline-none"
+              />
+            </div>
+            <ClaseCategoriaSelector
+              clases={clases}
+              categorias={categorias}
+              claseIdInicial={activo.claseId}
+              categoriaIdInicial={activo.categoriaId ?? ""}
+              claseRequerida
+            />
             <div>
               <label className="block text-xs font-medium text-gris-700">
                 Estado
@@ -117,53 +167,6 @@ export default async function ActivoDetailPage({
                 ))}
               </select>
             </div>
-            <ClaseCategoriaSelector
-              clases={clases}
-              categorias={categorias}
-              claseIdInicial={activo.claseId}
-              categoriaIdInicial={activo.categoriaId ?? ""}
-              claseRequerida
-            />
-            <AeronaveDepositoSelector
-              aeronaves={aeronaves}
-              depositos={depositos}
-              ubicaciones={ubicaciones}
-              aeronaveIdInicial={activo.aeronaveId ?? ""}
-              depositoIdInicial={activo.depositoId ?? undefined}
-              ubicacionIdInicial={activo.ubicacionId ?? ""}
-            />
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-medium text-gris-700">
-                  Fabricante
-                </label>
-                <input
-                  name="marca"
-                  defaultValue={activo.marca ?? ""}
-                  className="mt-1 w-full rounded-md border border-gris-300 px-3 py-2 text-sm focus:border-celeste-600 focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-gris-700">
-                  Número de Parte
-                </label>
-                <input
-                  name="modelo"
-                  defaultValue={activo.modelo ?? ""}
-                  className="mt-1 w-full rounded-md border border-gris-300 px-3 py-2 text-sm focus:border-celeste-600 focus:outline-none"
-                />
-              </div>
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-gris-700">
-                Número de serie
-              </label>
-              <input
-                name="numeroSerie"
-                defaultValue={activo.numeroSerie ?? ""}
-                className="mt-1 w-full rounded-md border border-gris-300 px-3 py-2 text-sm focus:border-celeste-600 focus:outline-none"
-              />
-            </div>
             <div>
               <label className="block text-xs font-medium text-gris-700">
                 Fecha de fabricación
@@ -175,6 +178,13 @@ export default async function ActivoDetailPage({
                 className="mt-1 w-full rounded-md border border-gris-300 px-3 py-2 text-sm focus:border-celeste-600 focus:outline-none"
               />
             </div>
+            <MontadoDepositoSelector
+              depositos={depositos}
+              ubicaciones={ubicaciones}
+              montadoInicial={activo.montado}
+              depositoIdInicial={activo.depositoId ?? undefined}
+              ubicacionIdInicial={activo.ubicacionId ?? ""}
+            />
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-gris-700">

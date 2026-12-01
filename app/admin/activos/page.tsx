@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { obtenerEstados, claseBadgeEstado } from "@/lib/estados";
+import { obtenerEstados } from "@/lib/estados";
 import { obtenerClases, obtenerCategoriasDeEntidad } from "@/lib/clases";
 import { obtenerDepositos, obtenerUbicaciones } from "@/lib/depositos";
 import { createActivo } from "./actions";
-import { MontadosFilter } from "./montados-filter";
+import { FiltroPorAeronave } from "./montados-filter";
 import { ClaseCategoriaSelector } from "@/app/_components/clase-categoria-selector";
-import { AeronaveDepositoSelector } from "./aeronave-deposito-selector";
+import { AeronaveSelect, MontadoDepositoSelector } from "./aeronave-deposito-selector";
 
 export default async function ActivosPage({
   searchParams,
@@ -18,9 +18,12 @@ export default async function ActivosPage({
 
   let where: Prisma.ActivoWhereInput = {};
   if (vista === "deposito") {
-    where = { aeronaveId: null };
+    where = { montado: false };
   } else if (vista === "montados") {
-    where = aeronaveId ? { aeronaveId } : { aeronaveId: { not: null } };
+    where = aeronaveId ? { aeronaveId, montado: true } : { montado: true };
+  } else if (vista === "aeronave") {
+    // Todos los componentes de una aeronave, montados y en depósito juntos.
+    where = aeronaveId ? { aeronaveId } : {};
   }
 
   const [activos, aeronaves, estados, clases, categorias, depositos, ubicaciones] =
@@ -56,6 +59,10 @@ export default async function ActivosPage({
     tituloListado = aeronaveSeleccionada
       ? `Componentes Montados sobre ${aeronaveSeleccionada.matricula}`
       : "Componentes Montados";
+  } else if (vista === "aeronave") {
+    tituloListado = aeronaveSeleccionada
+      ? `Componentes de ${aeronaveSeleccionada.matricula}`
+      : "Todos los Componentes";
   }
 
   const pill = (active: boolean) =>
@@ -79,7 +86,17 @@ export default async function ActivosPage({
             <Link href="/admin/activos" className={pill(!vista)}>
               Todos los Componentes
             </Link>
-            <MontadosFilter
+            <FiltroPorAeronave
+              label="Por aeronave"
+              vista="aeronave"
+              aeronaves={aeronaves}
+              selectedAeronaveId={vista === "aeronave" ? aeronaveId : undefined}
+              active={vista === "aeronave"}
+            />
+            <FiltroPorAeronave
+              label="Componentes montados"
+              vista="montados"
+              todasLabel="Todas las matrículas"
               aeronaves={aeronaves}
               selectedAeronaveId={vista === "montados" ? aeronaveId : undefined}
               active={vista === "montados"}
@@ -98,36 +115,78 @@ export default async function ActivosPage({
               <thead className="border-b border-gris-200 bg-gris-50 text-xs uppercase text-gris-500">
                 <tr>
                   <th className="px-4 py-3">Código</th>
+                  <th className="px-4 py-3">Aeronave</th>
+                  <th className="px-4 py-3">Descripción</th>
+                  <th className="px-4 py-3">Fabricante</th>
+                  <th className="px-4 py-3">N° de Parte</th>
+                  <th className="px-4 py-3">N° de serie</th>
                   <th className="px-4 py-3">Clase</th>
                   <th className="px-4 py-3">Categoría</th>
+                  <th className="px-4 py-3">Montado</th>
                   <th className="px-4 py-3">Depósito</th>
                   <th className="px-4 py-3">Ubicación</th>
-                  <th className="px-4 py-3">Estado</th>
-                  <th className="px-4 py-3">Fabricante / N° de Parte</th>
-                  <th className="px-4 py-3">N° de serie</th>
-                  <th className="px-4 py-3">Fabricación</th>
-                  <th className="px-4 py-3">Horas TSN / TSO</th>
-                  <th className="px-4 py-3">Ciclos TSN / TSO</th>
-                  <th className="px-4 py-3">Meses TSN / TSO</th>
-                  <th className="px-4 py-3">Aeronave</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gris-100">
                 {activos.map((activo) => (
                   <tr key={activo.id} className="hover:bg-gris-50">
-                    <td className="px-4 py-3 text-gris-600 whitespace-nowrap">
-                      {activo.codigo}
-                    </td>
                     <td className="px-4 py-3 whitespace-nowrap">
                       <Link
                         href={`/admin/activos/${activo.id}`}
                         className="font-medium text-celeste-700 hover:underline"
                       >
-                        {activo.clase.nombre}
+                        {activo.codigo}
                       </Link>
+                    </td>
+                    <td className="px-4 py-3 whitespace-nowrap">
+                      {activo.aeronave ? (
+                        <Link
+                          href={`/admin/aeronaves/${activo.aeronaveId}`}
+                          className="text-celeste-700 hover:underline"
+                        >
+                          {activo.aeronave.matricula}
+                        </Link>
+                      ) : (
+                        <span className="text-gris-400">Sin asignar</span>
+                      )}
+                    </td>
+                    <td className="px-4 py-3 text-gris-600">
+                      {activo.descripcion ? (
+                        <Link
+                          href={`/admin/activos/${activo.id}`}
+                          className="hover:underline"
+                        >
+                          {activo.descripcion}
+                        </Link>
+                      ) : (
+                        "—"
+                      )}
+                    </td>
+                    <td className="px-4 py-3 text-gris-600 whitespace-nowrap">
+                      {activo.marca ?? "—"}
+                    </td>
+                    <td className="px-4 py-3 text-gris-600 whitespace-nowrap">
+                      {activo.modelo ?? "—"}
+                    </td>
+                    <td className="px-4 py-3 text-gris-600 whitespace-nowrap">
+                      {activo.numeroSerie ?? "—"}
+                    </td>
+                    <td className="px-4 py-3 text-gris-600 whitespace-nowrap">
+                      {activo.clase.nombre}
                     </td>
                     <td className="px-4 py-3 text-gris-600 whitespace-nowrap">
                       {activo.categoria?.nombre ?? "—"}
+                    </td>
+                    <td className="px-4 py-3 whitespace-nowrap">
+                      {activo.montado ? (
+                        <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
+                          Montado
+                        </span>
+                      ) : (
+                        <span className="rounded-full bg-gris-100 px-2 py-0.5 text-xs text-gris-600">
+                          En depósito
+                        </span>
+                      )}
                     </td>
                     <td className="px-4 py-3 text-gris-600 whitespace-nowrap">
                       {activo.deposito?.nombre ?? "—"}
@@ -138,58 +197,12 @@ export default async function ActivosPage({
                     >
                       {activo.ubicacion?.codigo ?? "—"}
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      {activo.estado ? (
-                        <span
-                          className={`rounded-full px-2 py-0.5 text-xs font-medium ${claseBadgeEstado(activo.estado.rstatus)}`}
-                        >
-                          {activo.estado.status}
-                        </span>
-                      ) : (
-                        "—"
-                      )}
-                    </td>
-                    <td className="px-4 py-3 text-gris-600 whitespace-nowrap">
-                      {[activo.marca, activo.modelo].filter(Boolean).join(" ") ||
-                        "—"}
-                    </td>
-                    <td className="px-4 py-3 text-gris-600 whitespace-nowrap">
-                      {activo.numeroSerie ?? "—"}
-                    </td>
-                    <td className="px-4 py-3 text-gris-600 whitespace-nowrap">
-                      {activo.fechaFabricacion
-                        ? activo.fechaFabricacion.toLocaleDateString("es-AR")
-                        : "—"}
-                    </td>
-                    <td className="px-4 py-3 text-gris-600 whitespace-nowrap">
-                      {activo.horasTSN ?? "—"} / {activo.horasTSO ?? "—"}
-                    </td>
-                    <td className="px-4 py-3 text-gris-600 whitespace-nowrap">
-                      {activo.ciclosTSN ?? "—"} / {activo.ciclosTSO ?? "—"}
-                    </td>
-                    <td className="px-4 py-3 text-gris-600 whitespace-nowrap">
-                      {activo.mesesTSN ?? "—"} / {activo.mesesTSO ?? "—"}
-                    </td>
-                    <td className="px-4 py-3 text-gris-600 whitespace-nowrap">
-                      {activo.aeronave ? (
-                        <Link
-                          href={`/admin/aeronaves/${activo.aeronaveId}`}
-                          className="hover:underline"
-                        >
-                          {activo.aeronave.matricula}
-                        </Link>
-                      ) : (
-                        <span className="rounded-full bg-gris-100 px-2 py-0.5 text-xs text-gris-600">
-                          En depósito
-                        </span>
-                      )}
-                    </td>
                   </tr>
                 ))}
                 {activos.length === 0 && (
                   <tr>
                     <td
-                      colSpan={13}
+                      colSpan={11}
                       className="px-4 py-6 text-center text-gris-500"
                     >
                       {vista === "deposito"
@@ -229,6 +242,52 @@ export default async function ActivosPage({
               </p>
             )}
             <form action={createActivo} className="mt-4 space-y-3">
+                <AeronaveSelect aeronaves={aeronaves} />
+                <div>
+                  <label className="block text-xs font-medium text-gris-700">
+                    Descripción *
+                  </label>
+                  <textarea
+                    name="descripcion"
+                    required
+                    rows={2}
+                    maxLength={150}
+                    className="mt-1 w-full rounded-md border border-gris-300 px-3 py-2 text-sm focus:border-celeste-600 focus:outline-none"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-medium text-gris-700">
+                      Fabricante *
+                    </label>
+                    <input
+                      name="marca"
+                      required
+                      className="mt-1 w-full rounded-md border border-gris-300 px-3 py-2 text-sm focus:border-celeste-600 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gris-700">
+                      Número de Parte *
+                    </label>
+                    <input
+                      name="modelo"
+                      required
+                      className="mt-1 w-full rounded-md border border-gris-300 px-3 py-2 text-sm focus:border-celeste-600 focus:outline-none"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-gris-700">
+                    Número de serie *
+                  </label>
+                  <input
+                    name="numeroSerie"
+                    required
+                    className="mt-1 w-full rounded-md border border-gris-300 px-3 py-2 text-sm focus:border-celeste-600 focus:outline-none"
+                  />
+                </div>
+                <ClaseCategoriaSelector clases={clases} categorias={categorias} claseRequerida />
                 <div>
                   <label className="block text-xs font-medium text-gris-700">
                     Estado
@@ -246,41 +305,6 @@ export default async function ActivosPage({
                     ))}
                   </select>
                 </div>
-                <ClaseCategoriaSelector clases={clases} categorias={categorias} claseRequerida />
-                <AeronaveDepositoSelector
-                  aeronaves={aeronaves}
-                  depositos={depositos}
-                  ubicaciones={ubicaciones}
-                />
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-medium text-gris-700">
-                      Fabricante
-                    </label>
-                    <input
-                      name="marca"
-                      className="mt-1 w-full rounded-md border border-gris-300 px-3 py-2 text-sm focus:border-celeste-600 focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-gris-700">
-                      Número de Parte
-                    </label>
-                    <input
-                      name="modelo"
-                      className="mt-1 w-full rounded-md border border-gris-300 px-3 py-2 text-sm focus:border-celeste-600 focus:outline-none"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-gris-700">
-                    Número de serie
-                  </label>
-                  <input
-                    name="numeroSerie"
-                    className="mt-1 w-full rounded-md border border-gris-300 px-3 py-2 text-sm focus:border-celeste-600 focus:outline-none"
-                  />
-                </div>
                 <div>
                   <label className="block text-xs font-medium text-gris-700">
                     Fecha de fabricación
@@ -291,6 +315,10 @@ export default async function ActivosPage({
                     className="mt-1 w-full rounded-md border border-gris-300 px-3 py-2 text-sm focus:border-celeste-600 focus:outline-none"
                   />
                 </div>
+                <MontadoDepositoSelector
+                  depositos={depositos}
+                  ubicaciones={ubicaciones}
+                />
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-medium text-gris-700">

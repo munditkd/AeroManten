@@ -49,8 +49,10 @@ export async function cargarVuelo(formData: FormData) {
   });
   if (!aeronave) throw new Error("Aeronave no encontrada");
 
+  // Solo los componentes montados en la aeronave acumulan horas/ciclos del
+  // vuelo. Los que pertenecen a la aeronave pero están en depósito no vuelan.
   const activos = await prisma.activo.findMany({
-    where: { aeronaveId },
+    where: { aeronaveId, montado: true },
     select: { id: true, horasTSN: true, horasTSO: true, ciclosTSN: true, ciclosTSO: true },
   });
 
