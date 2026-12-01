@@ -6,23 +6,35 @@ import { Prisma } from "@prisma/client";
 // descargable como la lectura/validación del archivo subido. El orden de
 // las columnas en el Excel no importa, se buscan por el texto del
 // encabezado (sin mayúsculas/espacios de más).
+// Orden pensado para que la plantilla se cargue parecido a la pantalla de
+// Componentes. El orden NO afecta la lectura (las columnas se buscan por el
+// texto del encabezado), solo cómo se ve la plantilla descargable.
 const COLUMNAS = [
-  { header: "Clase", campo: "claseTexto", requerido: true, tipo: "texto" as const },
-  { header: "Deposito", campo: "depositoTexto", requerido: true, tipo: "texto" as const },
   {
-    header: "Ubicacion (Pasillo-Estante-Columna-Fila)",
-    campo: "ubicacionTexto",
-    requerido: false,
+    header: "Aeronave (Matricula)",
+    campo: "aeronaveMatricula",
+    requerido: true,
     tipo: "texto" as const,
   },
-  { header: "Fabricante", campo: "marca", requerido: false, tipo: "texto" as const },
-  { header: "Numero de Parte", campo: "modelo", requerido: false, tipo: "texto" as const },
-  { header: "Numero de Serie", campo: "numeroSerie", requerido: false, tipo: "texto" as const },
+  { header: "Descripcion", campo: "descripcion", requerido: true, tipo: "texto" as const },
+  { header: "Fabricante", campo: "marca", requerido: true, tipo: "texto" as const },
+  { header: "Numero de Parte", campo: "modelo", requerido: true, tipo: "texto" as const },
+  { header: "Numero de Serie", campo: "numeroSerie", requerido: true, tipo: "texto" as const },
+  { header: "Clase", campo: "claseTexto", requerido: true, tipo: "texto" as const },
+  { header: "Estado", campo: "estadoTexto", requerido: false, tipo: "texto" as const },
   {
     header: "Fecha de Fabricacion",
     campo: "fechaFabricacion",
     requerido: false,
     tipo: "fecha" as const,
+  },
+  { header: "Montado (Si/No)", campo: "montadoTexto", requerido: false, tipo: "texto" as const },
+  { header: "Deposito", campo: "depositoTexto", requerido: false, tipo: "texto" as const },
+  {
+    header: "Ubicacion (Pasillo-Estante-Columna-Fila)",
+    campo: "ubicacionTexto",
+    requerido: false,
+    tipo: "texto" as const,
   },
   { header: "Horas TSN", campo: "horasTSN", requerido: false, tipo: "decimal" as const },
   { header: "Horas TSO", campo: "horasTSO", requerido: false, tipo: "decimal" as const },
@@ -30,13 +42,6 @@ const COLUMNAS = [
   { header: "Ciclos TSO", campo: "ciclosTSO", requerido: false, tipo: "entero" as const },
   { header: "Meses TSN", campo: "mesesTSN", requerido: false, tipo: "entero" as const },
   { header: "Meses TSO", campo: "mesesTSO", requerido: false, tipo: "entero" as const },
-  {
-    header: "Aeronave (Matricula)",
-    campo: "aeronaveMatricula",
-    requerido: false,
-    tipo: "texto" as const,
-  },
-  { header: "Estado", campo: "estadoTexto", requerido: false, tipo: "texto" as const },
 ];
 
 const LONGITUD_MAXIMA_TEXTO = 191; // varchar(191), como están definidas estas columnas en la base
@@ -53,24 +58,26 @@ export async function generarPlantillaActivos(): Promise<Buffer> {
   hoja.getRow(1).font = { bold: true };
 
   const filaEjemplo = hoja.addRow([
-    "Motor",
-    "GENERAL",
-    "A-1-1-1",
+    "LV-ABC",
+    "Motor principal lado izquierdo",
     "Lycoming",
     "O-320",
     "EJEMPLO-001",
+    "Motor",
+    "Operativo",
     new Date(2020, 0, 15),
+    "Si",
+    "",
+    "",
     450.5,
     120,
     1200,
     300,
     96,
     24,
-    "LV-ABC",
-    "Operativo",
   ]);
   filaEjemplo.font = { italic: true, color: { argb: "FF888888" } };
-  filaEjemplo.getCell(7).numFmt = "dd/mm/yyyy";
+  filaEjemplo.getCell(8).numFmt = "dd/mm/yyyy";
 
   const buffer = await workbook.xlsx.writeBuffer();
   return Buffer.from(buffer);
@@ -191,9 +198,7 @@ export async function validarArchivoActivos(
 
     const depositoTexto = String(valores.depositoTexto ?? "").trim();
     let depositoId: string | null = null;
-    if (!depositoTexto) {
-      errroresFila.push("Deposito es obligatorio");
-    } else {
+    if (depositoTexto) {
       const id = depositoPorTexto.get(normalizar(depositoTexto));
       if (!id) {
         errroresFila.push(
@@ -226,9 +231,19 @@ export async function validarArchivoActivos(
       return texto;
     }
 
+    const descripcion = String(valores.descripcion ?? "").trim();
+    if (!descripcion) {
+      errroresFila.push("Descripcion es obligatoria");
+    } else if (descripcion.length > 150) {
+      errroresFila.push("Descripcion supera los 150 caracteres permitidos");
+    }
+
     const marca = textoOpcional(valores.marca, "Fabricante");
     const modelo = textoOpcional(valores.modelo, "Numero de Parte");
     const numeroSerie = textoOpcional(valores.numeroSerie, "Numero de Serie");
+    if (!marca) errroresFila.push("Fabricante es obligatorio");
+    if (!modelo) errroresFila.push("Numero de Parte es obligatorio");
+    if (!numeroSerie) errroresFila.push("Numero de Serie es obligatorio");
 
     function decimalOpcional(valor: unknown, etiqueta: string): number | null {
       if (valor === null || valor === undefined || String(valor).trim() === "") return null;
@@ -278,13 +293,25 @@ export async function validarArchivoActivos(
 
     let aeronaveId: string | null = null;
     const textoAeronave = String(valores.aeronaveMatricula ?? "").trim();
-    if (textoAeronave) {
+    if (!textoAeronave) {
+      errroresFila.push("Aeronave (Matricula) es obligatoria");
+    } else {
       const id = aeronavePorMatricula.get(normalizar(textoAeronave));
       if (!id) {
         errroresFila.push(`La aeronave "${textoAeronave}" no existe`);
       } else {
         aeronaveId = id;
       }
+    }
+
+    // "Si"/"Sí"/"S"/"X"/"1" => montado en la aeronave; cualquier otra cosa
+    // (incluido vacío) => en depósito. Un componente montado no tiene depósito
+    // ni ubicación, así que se fuerzan a null (igual que en createActivo).
+    const montadoTexto = normalizar(String(valores.montadoTexto ?? ""));
+    const montado = ["si", "sí", "s", "x", "true", "1", "montado"].includes(montadoTexto);
+    if (montado) {
+      depositoId = null;
+      ubicacionId = null;
     }
 
     let estadoId: string | null = null;
@@ -320,7 +347,10 @@ export async function validarArchivoActivos(
 
     datos.push({
       claseId: claseId!,
-      depositoId: depositoId!,
+      aeronaveId,
+      montado,
+      descripcion,
+      depositoId,
       ubicacionId,
       marca,
       modelo,
@@ -332,7 +362,6 @@ export async function validarArchivoActivos(
       ciclosTSO,
       mesesTSN,
       mesesTSO,
-      aeronaveId,
       estadoId,
     });
   }

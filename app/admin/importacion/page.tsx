@@ -42,29 +42,41 @@ export default async function ImportacionPage({
           </h3>
           <ul className="mt-2 space-y-1 text-xs text-gris-500">
             <li>
+              <strong className="text-gris-700">Aeronave (Matricula)</strong> — obligatoria; tiene
+              que coincidir con una matrícula ya cargada. Todo componente pertenece a una aeronave.
+            </li>
+            <li>
+              <strong className="text-gris-700">Descripcion</strong> — obligatoria; texto libre de
+              hasta 150 caracteres.
+            </li>
+            <li>
+              <strong className="text-gris-700">Fabricante, Numero de Parte, Numero de Serie</strong>{" "}
+              — obligatorios.
+            </li>
+            <li>
               <strong className="text-gris-700">Clase</strong> — obligatoria; tiene que coincidir
               con una Clase ya cargada para Componentes en Administración &gt; Clases y Categorías.
-            </li>
-            <li>
-              <strong className="text-gris-700">Deposito</strong> — obligatorio; tiene que
-              coincidir con un depósito ya cargado en Administración &gt; Depósitos y Ubicaciones.
-            </li>
-            <li>
-              <strong className="text-gris-700">Ubicacion (Pasillo-Estante-Columna-Fila)</strong> —
-              opcional; tiene que coincidir con una ubicación ya cargada dentro de ese depósito.
-            </li>
-            <li>Fabricante, Numero de Parte, Numero de Serie — opcionales.</li>
-            <li>Fecha de Fabricacion — opcional, formato DD/MM/AAAA.</li>
-            <li>Horas TSN / Horas TSO — opcionales, números (pueden tener decimales).</li>
-            <li>Ciclos TSN / Ciclos TSO / Meses TSN / Meses TSO — opcionales, números enteros.</li>
-            <li>
-              <strong className="text-gris-700">Aeronave (Matricula)</strong> — opcional; tiene
-              que coincidir con una matrícula ya cargada. Vacío = en depósito.
             </li>
             <li>
               <strong className="text-gris-700">Estado</strong> — opcional; tiene que coincidir
               con un estado ya cargado para Componentes. Vacío = sin clasificar.
             </li>
+            <li>Fecha de Fabricacion — opcional, formato DD/MM/AAAA.</li>
+            <li>
+              <strong className="text-gris-700">Montado (Si/No)</strong> — opcional. &quot;Si&quot; =
+              montado en la aeronave (sin depósito); vacío o &quot;No&quot; = en depósito.
+            </li>
+            <li>
+              <strong className="text-gris-700">Deposito</strong> — opcional; tiene que coincidir
+              con un depósito ya cargado en Administración &gt; Depósitos y Ubicaciones. Se ignora
+              si el componente está montado.
+            </li>
+            <li>
+              <strong className="text-gris-700">Ubicacion (Pasillo-Estante-Columna-Fila)</strong> —
+              opcional; tiene que coincidir con una ubicación ya cargada dentro de ese depósito.
+            </li>
+            <li>Horas TSN / Horas TSO — opcionales, números (pueden tener decimales).</li>
+            <li>Ciclos TSN / Ciclos TSO / Meses TSN / Meses TSO — opcionales, números enteros.</li>
           </ul>
           <p className="mt-4 text-xs text-gris-400">
             Un componente se considera duplicado (y no se importa) si ya existe otro con la misma
