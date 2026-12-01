@@ -34,8 +34,20 @@ export async function POST(req: Request) {
 
     const passwordHash = await bcrypt.hash(password, 12);
 
+    // El primer usuario de una instancia nueva (base sin usuarios todavía)
+    // queda como ADMIN automáticamente, para poder arrancar una instalación
+    // limpia sin tener que tocar la base a mano. En instancias que ya tienen
+    // usuarios, los registros nuevos son USER (no hay forma de auto-promoverse).
+    const esPrimerUsuario = (await prisma.user.count()) === 0;
+
     const user = await prisma.user.create({
-      data: { name, username, email, passwordHash },
+      data: {
+        name,
+        username,
+        email,
+        passwordHash,
+        role: esPrimerUsuario ? "ADMIN" : "USER",
+      },
       select: { id: true, email: true, username: true, name: true },
     });
 

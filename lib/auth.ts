@@ -34,6 +34,18 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         );
         if (!passwordMatches) return null;
 
+        // Opción por instancia: si REQUIRE_EMAIL_VERIFICATION="true", no se
+        // permite iniciar sesión hasta que el usuario confirme su email (link
+        // de verificación que setea emailVerified). Requiere BREVO_API_KEY
+        // configurada para que el mail salga. Sin esa variable (o en "false"),
+        // el login no exige verificación — comportamiento por defecto.
+        if (
+          process.env.REQUIRE_EMAIL_VERIFICATION === "true" &&
+          !user.emailVerified
+        ) {
+          return null;
+        }
+
         await registrarLogin(user.name || user.email);
 
         return {
