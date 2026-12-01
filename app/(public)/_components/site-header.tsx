@@ -17,6 +17,10 @@ const navLinks = [
 export async function SiteHeader() {
   const session = await auth();
   const loggedIn = !!session?.user;
+  // Instancia "solo software": se ocultan los links del sitio público de
+  // publicidad (Inicio/Servicios/Nosotros/Contacto). Los botones Ingresar /
+  // Registrarse se mantienen. Ver APP_SOLO_SOFTWARE en .env.
+  const linksVisibles = process.env.APP_SOLO_SOFTWARE === "true" ? [] : navLinks;
 
   return (
     <header className="border-b border-gris-200 bg-white">
@@ -65,7 +69,7 @@ export async function SiteHeader() {
 
             <nav className="flex items-center gap-6">
               <ul className="hidden items-center gap-6 text-sm font-medium text-gris-700 md:flex">
-                {navLinks.map((link) => (
+                {linksVisibles.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
@@ -96,6 +100,7 @@ export async function SiteHeader() {
         )}
       </div>
 
+      {(loggedIn || linksVisibles.length > 0) && (
       <nav className="border-t border-gris-100 md:hidden">
         {loggedIn ? (
           <ul className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-6 gap-y-2 px-4 py-2 text-sm font-medium text-gris-700">
@@ -161,7 +166,7 @@ export async function SiteHeader() {
           </ul>
         ) : (
           <ul className="mx-auto flex max-w-6xl justify-center gap-6 px-4 py-2 text-sm font-medium text-gris-700">
-            {navLinks.map((link) => (
+            {linksVisibles.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="hover:text-celeste-700">
                   {link.label}
@@ -171,6 +176,7 @@ export async function SiteHeader() {
           </ul>
         )}
       </nav>
+      )}
     </header>
   );
 }

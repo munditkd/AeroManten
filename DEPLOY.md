@@ -147,7 +147,12 @@ NEXTAUTH_URL="https://NUEVO-DOMINIO"
 BREVO_API_KEY="xkeysib-...."          # ver paso 7 (Brevo)
 EMAIL_FROM="AeroManten <remitente-verificado-en-brevo>"
 REQUIRE_EMAIL_VERIFICATION="true"     # exige confirmar el email antes de entrar
+APP_SOLO_SOFTWARE="true"              # oculta los links de publicidad en header/footer
 ```
+
+> `APP_SOLO_SOFTWARE="true"` oculta los menúes de publicidad (Servicios/
+> Nosotros/Contacto) en el encabezado y el pie; se complementa con el redirect
+> de `/` → `/login` y el bloqueo de esas rutas en nginx (paso 6).
 
 ### 4. Instalar, migrar (base limpia) y buildear
 
