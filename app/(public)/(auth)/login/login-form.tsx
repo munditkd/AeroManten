@@ -25,6 +25,34 @@ export function LoginForm() {
     });
 
     if (result?.error) {
+      // El login puede fallar por contraseña incorrecta O por email sin
+      // verificar (cuando la instancia exige verificación). Para no mostrar un
+      // mensaje engañoso, se consulta un endpoint que, solo con la contraseña
+      // correcta, confirma si falta verificar y reenvía el link.
+      try {
+        const res = await fetch("/api/resend-verification", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ identifier, password }),
+        });
+        const data = await res.json();
+        if (data.status === "resent") {
+          setLoading(false);
+          setError(
+            `Falta verificar tu email. Te reenviamos el enlace a ${data.email}. Revisá tu casilla (y spam) y después volvé a entrar.`
+          );
+          return;
+        }
+        if (data.status === "resent_failed") {
+          setLoading(false);
+          setError(
+            `Tu email (${data.email}) todavía no está verificado. No pudimos reenviar el enlace ahora; revisá tu casilla o probá de nuevo en unos minutos.`
+          );
+          return;
+        }
+      } catch {
+        // Si el chequeo falla, se cae al mensaje genérico de abajo.
+      }
       setLoading(false);
       setError("Email/usuario o contraseña incorrectos");
       return;

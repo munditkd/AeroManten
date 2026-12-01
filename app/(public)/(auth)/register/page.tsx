@@ -1,17 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 export default function RegisterPage() {
-  const router = useRouter();
   const [name, setName] = useState("");
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [registrado, setRegistrado] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -32,7 +31,37 @@ export default function RegisterPage() {
       return;
     }
 
-    router.push("/login");
+    // Cuenta creada: se mostró el cartel de "verificá tu email". No se entra
+    // automáticamente porque, si la instancia exige verificación, primero hay
+    // que confirmar el email desde el link que se envió.
+    setRegistrado(true);
+  }
+
+  if (registrado) {
+    return (
+      <div className="flex items-center justify-center bg-gray-50 px-4 py-16">
+        <div className="w-full max-w-sm space-y-4 rounded-xl border border-gray-200 bg-white p-8 text-center shadow-sm">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-2xl">
+            ✓
+          </div>
+          <h1 className="text-2xl font-semibold text-gray-900">¡Cuenta creada!</h1>
+          <p className="text-sm text-gray-600">
+            Te enviamos un email de verificación a{" "}
+            <span className="font-medium text-gray-900">{email}</span>. Hacé clic
+            en el enlace del mail para activar tu cuenta y después iniciá sesión.
+          </p>
+          <p className="text-xs text-gray-400">
+            Si no lo ves en unos minutos, revisá la carpeta de spam.
+          </p>
+          <Link
+            href="/login"
+            className="inline-block w-full rounded-lg bg-gray-900 py-2 text-sm font-medium text-white hover:bg-gray-800"
+          >
+            Ir a iniciar sesión
+          </Link>
+        </div>
+      </div>
+    );
   }
 
   return (
